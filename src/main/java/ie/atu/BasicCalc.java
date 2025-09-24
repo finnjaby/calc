@@ -30,7 +30,13 @@ case "multiply" -> {
     yield firstNum * secondNum;
 }
 case "divide" -> {
-    yield firstNum / secondNum;
+        if(secondNum == 0){
+            System.out.println("Cannot divide by zero");
+            yield 0;
+        }
+        else {
+            yield firstNum / secondNum;
+        }
 }
 
     default -> {
