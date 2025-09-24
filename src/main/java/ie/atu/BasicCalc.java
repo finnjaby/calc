@@ -6,7 +6,9 @@ public class BasicCalc {
     public static void main(String[] args) {
         Scanner scan1 = new Scanner(System.in);
 
-
+        System.out.println("Please enter an operator: ");
+        String operator = scan1.next();
+        System.out.println("You selected: "+ operator);
 
         System.out.println("Please enter a number: ");
         double firstNum = scan1.nextDouble();
@@ -16,8 +18,31 @@ public class BasicCalc {
         double secondNum = scan1.nextDouble();
         System.out.println("You entered "+ secondNum);
 
-        double sum =  firstNum + secondNum;
-        System.out.println("The sum is: " + sum);
+double result = switch(operator){
+    case "add" -> {
+        yield firstNum + secondNum;
+    }
+
+    case "subtract" -> {
+        yield firstNum - secondNum;
+    }
+case "multiply" -> {
+    yield firstNum * secondNum;
+}
+case "divide" -> {
+    yield firstNum / secondNum;
+}
+
+    default -> {
+        System.out.println("Invalid input. Choose add, subtract, divide or multiply.");
+        yield 0;
+    }
+
+};
+
+System.out.println("The result is: " + result);
+
+
 
     }
 }
